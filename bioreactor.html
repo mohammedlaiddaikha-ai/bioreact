@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sustainable Bio-reactor Design — BioReact Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --rose-100: #ffe4e6;
+      --rose-600: #e11d48;
+      --blue-100: #dbeafe;
+      --blue-600: #2563eb;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; }
+
+    /* NAV */
+    header {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1152px; margin: 0 auto;
+      padding: 0 1.5rem; height: 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; color: var(--emerald-700); font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem; }
+    .nav-label { font-size: 0.75rem; font-weight: 500; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* HERO */
+    #hero {
+      padding: 8rem 1.5rem 5rem;
+      position: relative; overflow: hidden;
+      background: var(--slate-50);
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background-image: url('https://picsum.photos/seed/biotech/1920/1080');
+      background-size: cover; background-position: center;
+      opacity: 0.05; mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .hero-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent, var(--slate-50));
+      pointer-events: none;
+    }
+    .hero-content { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      background: var(--emerald-100); color: var(--emerald-800);
+      font-size: 0.8rem; font-weight: 500;
+      border: 1px solid var(--emerald-200);
+      margin-bottom: 2rem;
+    }
+    h1.hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--slate-900); letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--emerald-600), var(--teal-500));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--slate-600); font-weight: 300; line-height: 1.8; max-width: 700px; }
+
+    /* SECTIONS */
+    section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1152px; margin: 0 auto; }
+    .section-header { margin-bottom: 4rem; }
+    .section-header.center { text-align: center; }
+    .section-header h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; color: var(--slate-900); margin-bottom: 0.75rem; }
+    .section-header p { font-size: 1.05rem; color: var(--slate-600); max-width: 560px; line-height: 1.75; }
+    .section-header.center p { margin: 0 auto; }
+
+    /* THE CHALLENGE */
+    #challenge { background: white; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center; }
+    @media (min-width: 768px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .icon-box { width: 3rem; height: 3rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .icon-box.rose { background: var(--rose-100); color: var(--rose-600); }
+    .icon-box.blue { background: var(--blue-100); color: var(--blue-600); }
+    .challenge-text p { font-size: 1.05rem; color: var(--slate-600); line-height: 1.8; margin-bottom: 1.25rem; }
+    .link-row { display: flex; align-items: center; gap: 0.75rem; color: var(--emerald-600); font-weight: 500; }
+    .img-card { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.08); border: 1px solid var(--slate-100); position: relative; }
+    .img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-card .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.7), transparent);
+      padding: 2rem 1.5rem 1.5rem;
+      color: white;
+    }
+    .img-card .img-caption .cap-title { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .img-card .img-caption .cap-sub { font-size: 0.85rem; color: var(--slate-300); }
+
+    /* PRINCIPLES */
+    #principles { background: var(--slate-50); }
+    .three-col { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .three-col { grid-template-columns: repeat(3, 1fr); } }
+    .principle-card {
+      padding: 2rem; border-radius: 1.5rem;
+      background: white; border: 1px solid var(--slate-200);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .principle-card:hover { border-color: var(--emerald-200); box-shadow: 0 12px 40px rgba(16,185,129,0.1); transform: translateY(-3px); }
+    .principle-card .card-icon {
+      width: 3.5rem; height: 3.5rem; border-radius: 1rem;
+      background: var(--slate-50); border: 1px solid var(--slate-100);
+      color: var(--emerald-600); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem; transition: background 0.2s, transform 0.2s;
+    }
+    .principle-card:hover .card-icon { background: var(--emerald-50); transform: scale(1.1); }
+    .principle-card h3 { font-size: 1.15rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.75rem; }
+    .principle-card p { color: var(--slate-600); font-size: 0.95rem; line-height: 1.75; }
+
+    /* ARCHITECTURE */
+    #architecture { background: white; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .feature-list { list-style: none; margin-top: 2.5rem; }
+    .feature-list li { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .feature-list .feat-icon { padding: 0.6rem; border-radius: 0.5rem; background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); flex-shrink: 0; align-self: flex-start; margin-top: 0.2rem; }
+    .feature-list h4 { font-size: 1.1rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.25rem; }
+    .feature-list p { color: var(--slate-600); font-size: 0.95rem; }
+
+    /* OPTIMIZATION */
+    #optimization { background: var(--slate-900); color: white; position: relative; overflow: hidden; }
+    .opt-blob-1 { position: absolute; top: -20%; right: -15%; width: 600px; height: 600px; background: rgba(16,185,129,0.15); border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .opt-blob-2 { position: absolute; bottom: -20%; left: -15%; width: 500px; height: 500px; background: rgba(20,184,166,0.08); border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    #optimization .section-inner { position: relative; z-index: 1; }
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center; }
+    @media (min-width: 768px) { .opt-grid { grid-template-columns: 1fr 1fr; } }
+    #optimization h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.25rem; }
+    #optimization h2 span { color: var(--emerald-400); }
+    #optimization > .section-inner > .opt-grid > div > p { color: #94a3b8; font-size: 1.05rem; line-height: 1.8; margin-bottom: 2.5rem; }
+    .opt-item { display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 2rem; }
+    .opt-icon { padding: 0.75rem; border-radius: 0.75rem; flex-shrink: 0; }
+    .opt-icon.green { background: rgba(16,185,129,0.15); color: var(--emerald-400); border: 1px solid rgba(16,185,129,0.25); }
+    .opt-icon.teal { background: rgba(20,184,166,0.15); color: var(--teal-400); border: 1px solid rgba(20,184,166,0.25); }
+    .opt-item h4 { font-size: 1.4rem; font-weight: 600; color: white; margin-bottom: 0.5rem; }
+    .opt-item p { color: #94a3b8; font-size: 0.95rem; line-height: 1.75; }
+    .orbit-visual { display: none; }
+    @media (min-width: 768px) { .orbit-visual { display: flex; align-items: center; justify-content: center; } }
+    .orbit-wrap { position: relative; width: 360px; height: 360px; }
+    .orbit-ring-outer {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      animation: spin 60s linear infinite;
+    }
+    .orbit-ring-inner {
+      position: absolute; inset: 2rem; border-radius: 50%;
+      border: 1px solid rgba(16,185,129,0.2);
+      animation: spin 40s linear infinite reverse;
+    }
+    .orbit-center {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: linear-gradient(135deg, var(--slate-800), var(--slate-900));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 60px rgba(16,185,129,0.1) inset;
+    }
+    .orbit-center-content { text-align: center; }
+    .orbit-center-content .oc-label1 { font-size: 1.5rem; font-weight: 700; color: white; margin-top: 1rem; }
+    .orbit-center-content .oc-label2 { font-size: 0.7rem; color: var(--emerald-400); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; margin-top: 0.25rem; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* APPLICATIONS */
+    #applications { background: var(--slate-50); }
+    .app-card { border-radius: 1.5rem; background: white; border: 1px solid var(--slate-200); overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; }
+    .app-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .app-card .app-img { position: relative; aspect-ratio: 3/2; overflow: hidden; }
+    .app-card .app-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+    .app-card:hover .app-img img { transform: scale(1.05); }
+    .app-icon-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--emerald-600); box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .app-card .app-body { padding: 2rem; }
+    .app-card h3 { font-size: 1.15rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.75rem; }
+    .app-card p { color: var(--slate-600); font-size: 0.95rem; line-height: 1.75; }
+
+    /* FOOTER */
+    footer { background: white; border-top: 1px solid var(--slate-200); padding: 3rem 1.5rem; }
+    .footer-inner { max-width: 1152px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; } }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; color: var(--slate-700); font-family: 'Sora', sans-serif; font-weight: 600; }
+    footer p { color: var(--slate-500); font-size: 0.875rem; }
+
+    /* FADE IN */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.15s; }
+    .fade-up.delay-2 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <i data-lucide="flask-conical" style="width:18px;height:18px;"></i>
+        BioReact Concepts
+      </div>
+      <div class="nav-label">Conceptual Study</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg-img"></div>
+      <div class="hero-fade"></div>
+      <div class="hero-content fade-up">
+        <div class="badge">
+          <i data-lucide="leaf" style="width:14px;height:14px;"></i>
+          Eco-Friendly Biochemicals
+        </div>
+        <h1 class="hero-title">
+          Sustainable <br>
+          <span class="gradient-text">Bio-reactor Design</span>
+        </h1>
+        <p class="hero-sub">A theoretical framework for designing a bio-reactor optimized for the efficient production of eco-friendly biochemicals.</p>
+      </div>
+    </section>
+
+    <!-- THE CHALLENGE -->
+    <section id="challenge">
+      <div class="section-inner">
+        <div class="two-col">
+          <div class="challenge-text fade-up">
+            <div class="icon-box rose">
+              <i data-lucide="factory" style="width:24px;height:24px;"></i>
+            </div>
+            <h2 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;color:var(--slate-900);margin-bottom:1.5rem;">The Paradigm Shift</h2>
+            <p>Traditional chemical synthesis relies heavily on petrochemicals, high temperatures, and toxic solvents. This approach is no longer sustainable for our planet's future.</p>
+            <p>We are proposing a shift towards bio-catalysis. By leveraging engineered microorganisms within a highly controlled environment, we can synthesize complex molecules at room temperature with zero toxic byproducts.</p>
+            <div class="link-row">
+              <span>Explore the methodology</span>
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </div>
+          </div>
+          <div class="img-card fade-up delay-1" style="aspect-ratio:4/3;">
+            <img src="https://picsum.photos/seed/laboratory/1000/800" alt="Modern Laboratory" referrerpolicy="no-referrer">
+            <div class="img-caption">
+              <div class="cap-title">State-of-the-art Facilities</div>
+              <div class="cap-sub">Where theory meets application</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE PRINCIPLES -->
+    <section id="principles">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <h2>Applied Principles</h2>
+          <p>This concept applies fundamental engineering principles to create a highly optimized environment for biochemical synthesis.</p>
+        </div>
+        <div class="three-col">
+          <div class="principle-card fade-up">
+            <div class="card-icon"><i data-lucide="droplets" style="width:26px;height:26px;"></i></div>
+            <h3>Mass Transfer</h3>
+            <p>Optimizing the transport of nutrients and gases to microorganisms, ensuring uniform distribution and preventing localized depletion.</p>
+          </div>
+          <div class="principle-card fade-up delay-1">
+            <div class="card-icon"><i data-lucide="wind" style="width:26px;height:26px;"></i></div>
+            <h3>Fluid Dynamics</h3>
+            <p>Engineering flow patterns to minimize shear stress on delicate cells while maximizing mixing efficiency and thermal regulation.</p>
+          </div>
+          <div class="principle-card fade-up delay-2">
+            <div class="card-icon"><i data-lucide="activity" style="width:26px;height:26px;"></i></div>
+            <h3>Reactor Kinetics</h3>
+            <p>Balancing reaction rates with residence times to achieve maximum conversion of substrates into desired eco-friendly products.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <div class="section-inner">
+        <div class="two-col">
+          <div class="img-card fade-up" style="aspect-ratio:4/5;">
+            <img src="https://picsum.photos/seed/bioreactor/800/1000" alt="System Architecture" referrerpolicy="no-referrer">
+            <div style="position:absolute;inset:0;background:rgba(6,78,59,0.07);mix-blend-mode:multiply;"></div>
+          </div>
+          <div class="fade-up delay-1">
+            <div class="icon-box blue">
+              <i data-lucide="microscope" style="width:24px;height:24px;"></i>
+            </div>
+            <h2 style="font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;color:var(--slate-900);margin-bottom:1rem;">Next-Generation Architecture</h2>
+            <p style="color:var(--slate-600);font-size:1.05rem;line-height:1.8;">Our conceptual design integrates cutting-edge hardware with AI-driven control systems to maintain perfect homeostasis.</p>
+            <ul class="feature-list">
+              <li>
+                <div class="feat-icon"><i data-lucide="bar-chart-3" style="width:18px;height:18px;"></i></div>
+                <div>
+                  <h4>Smart Sensors</h4>
+                  <p>Real-time monitoring of pH, dissolved oxygen, and metabolite concentrations.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feat-icon"><i data-lucide="wind" style="width:18px;height:18px;"></i></div>
+                <div>
+                  <h4>Micro-aeration System</h4>
+                  <p>Delivering nano-bubbles to drastically increase the gas-liquid interfacial area.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feat-icon"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+                <div>
+                  <h4>Advanced Impellers</h4>
+                  <p>Low-shear design to prevent cellular damage while maintaining perfect homogeneity.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIMIZATION -->
+    <section id="optimization">
+      <div class="opt-blob-1"></div>
+      <div class="opt-blob-2"></div>
+      <div class="section-inner">
+        <div class="opt-grid">
+          <div class="fade-up">
+            <h2>Dual Optimization <br><span>Framework</span></h2>
+            <p>The ultimate goal of this conceptual study is to break the traditional compromise between industrial output and ecological preservation.</p>
+            <div class="opt-item">
+              <div class="opt-icon green"><i data-lucide="maximize-2" style="width:22px;height:22px;"></i></div>
+              <div>
+                <h4>Maximize Yield</h4>
+                <p>Achieving unprecedented production metrics through precise control of the biochemical environment and reaction parameters.</p>
+              </div>
+            </div>
+            <div class="opt-item">
+              <div class="opt-icon teal"><i data-lucide="minimize-2" style="width:22px;height:22px;"></i></div>
+              <div>
+                <h4>Minimize Impact</h4>
+                <p>Reducing energy consumption, waste generation, and the overall carbon footprint of the synthesis process.</p>
+              </div>
+            </div>
+          </div>
+          <div class="orbit-visual fade-up delay-1">
+            <div class="orbit-wrap">
+              <div class="orbit-ring-outer"></div>
+              <div class="orbit-ring-inner"></div>
+              <div class="orbit-center">
+                <div class="orbit-center-content">
+                  <i data-lucide="leaf" style="width:60px;height:60px;color:var(--emerald-400);opacity:0.9;"></i>
+                  <div class="oc-label1">Eco-Optimized</div>
+                  <div class="oc-label2">System Design</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section id="applications">
+      <div class="section-inner">
+        <div class="section-header center fade-up">
+          <h2>Real-World Applications</h2>
+          <p>The theoretical framework translates directly into tangible, world-changing products across multiple industries.</p>
+        </div>
+        <div class="three-col">
+          <div class="app-card fade-up">
+            <div class="app-img">
+              <img src="https://picsum.photos/seed/polymer/600/400" alt="Bio-Plastics" referrerpolicy="no-referrer">
+              <div class="app-icon-badge"><i data-lucide="recycle" style="width:18px;height:18px;"></i></div>
+            </div>
+            <div class="app-body">
+              <h3>Bio-Plastics</h3>
+              <p>Synthesizing biodegradable polymers that match the performance of traditional plastics without the centuries of pollution.</p>
+            </div>
+          </div>
+          <div class="app-card fade-up delay-1">
+            <div class="app-img">
+              <img src="https://picsum.photos/seed/algae/600/400" alt="Advanced Bio-Fuels" referrerpolicy="no-referrer">
+              <div class="app-icon-badge"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+            </div>
+            <div class="app-body">
+              <h3>Advanced Bio-Fuels</h3>
+              <p>Producing high-density energy carriers from algae and waste biomass to power heavy transport sustainably.</p>
+            </div>
+          </div>
+          <div class="app-card fade-up delay-2">
+            <div class="app-img">
+              <img src="https://picsum.photos/seed/medicine/600/400" alt="Green Pharmaceuticals" referrerpolicy="no-referrer">
+              <div class="app-icon-badge"><i data-lucide="test-tube" style="width:18px;height:18px;"></i></div>
+            </div>
+            <div class="app-body">
+              <h3>Green Pharmaceuticals</h3>
+              <p>Manufacturing complex active pharmaceutical ingredients (APIs) with higher purity and lower environmental cost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <i data-lucide="flask-conical" style="width:18px;height:18px;"></i>
+        BioReact Concepts
+      </div>
+      <p>Conceptual Study Presentation &copy; <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
